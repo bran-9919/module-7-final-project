@@ -23,7 +23,7 @@ export default function Nav() {
     <nav className="nav">
       <Link to="/" className="logo" aria-label="Simplified Flix home">
         <img
-          src="/assets/fes-logo.png"
+          src={`${import.meta.env.BASE_URL}assets/fes-logo.png`}
           alt="Simplified Flix logo"
           className="logo__img"
         />

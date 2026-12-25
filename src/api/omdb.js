@@ -3,6 +3,8 @@ import axios from "axios";
 // The OMDb key comes from the VITE_OMDB_API_KEY environment variable.
 // Locally it lives in .env.local (see .env.example and README.md).
 // On Vercel, add VITE_OMDB_API_KEY under Project Settings -> Environment Variables.
+// On GitHub Pages, add VITE_OMDB_API_KEY as a GitHub Actions repository secret
+// (Settings -> Secrets and variables -> Actions); the deploy workflow passes it to the build.
 const OMDB_API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 const OMDB_URL = "https://www.omdbapi.com/";
 
@@ -18,7 +20,9 @@ async function omdbGet(params) {
   if (!OMDB_API_KEY) {
     const error = new Error("Missing OMDb API key");
     error.userMessage =
-      "OMDb API key is missing. Add VITE_OMDB_API_KEY to a .env.local file and restart the dev server (see README.md).";
+      "OMDb API key is missing. Locally: add VITE_OMDB_API_KEY to a .env file and restart the dev server. " +
+      "GitHub Pages: add VITE_OMDB_API_KEY as an Actions repository secret and re-run the deploy workflow. " +
+      "Vercel: add VITE_OMDB_API_KEY as an environment variable and redeploy. (See README.md.)";
     throw error;
   }
   try {

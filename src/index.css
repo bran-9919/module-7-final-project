@@ -11,7 +11,7 @@ body {
   padding: 0;
   background-image:
     linear-gradient(120deg, #b1fdfddc, #ffffffda),
-    url("/assets/bg-movie-blur.png");
+    var(--bg-movie-image, url("/assets/bg-movie-blur.png"));
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
